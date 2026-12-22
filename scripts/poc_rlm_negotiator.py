@@ -7,7 +7,7 @@ Connects to the micro-kiki server (port 9200, OpenAI-compat) and compares:
 
 Usage:
     uv run python scripts/poc_rlm_negotiator.py
-    uv run python scripts/poc_rlm_negotiator.py --base-url http://192.168.0.210:9200
+    uv run python scripts/poc_rlm_negotiator.py --base-url http://<server>:9200
 """
 from __future__ import annotations
 

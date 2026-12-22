@@ -47,7 +47,7 @@ Three distinct serving paths, picked by use case:
 - `mlx-lm < 0.30` raises `Model type qwen3_5_moe not supported` — must use 0.31.x with Python ≥3.12. Earlier `~/llm/venv/` (Python 3.9) is broken for this base.
 - **Chat template is mandatory** when invoking adapters via `--adapter-path` — without `tokenizer.apply_chat_template(..., enable_thinking=False)` the adapters loop ("J'ai lu les calculatrices..." on kicad-pcb). The `qwen.sh` wrapper handles this.
 - Adapters can be **fused** into the base via `python -m mlx_lm fuse --model <base> --adapter-path <adapter> --save-path <out>` — cuts load time ~40 % at the cost of disk per fused variant (~19 GB each).
-- macM1 ↔ studio sync **must use WAN ProxyJump** (`clems@86.207.130.39` → `192.168.13.100`). Tailscale falls into DERP relay and caps at ~0.7 MB/s; WAN direct = ~16 MB/s/flow, ~65 MB/s on 5 concurrent flows.
+- macM1 ↔ studio sync **must use the WAN ProxyJump** (host aliases in the local SSH config). Tailscale falls into DERP relay and caps at ~0.7 MB/s; WAN direct = ~16 MB/s/flow, ~65 MB/s on 5 concurrent flows.
 
 **ANEMLL caveat:** the 0.6B/1.7B CoreML models are convenient for low-power chat but **hallucinate badly on technical questions** (tested 2026-05-02: 0.6B answers "200 mm" trace width for 10A/2oz, 1.7B fabricates a snubber formula with a fictional inductor). Reserve for chat-fr / classification / batterie longue durée; hardware questions go to the 35B path.
 
