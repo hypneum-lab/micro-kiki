@@ -70,7 +70,7 @@ This is where the two platforms diverge.
 
 ### 5.1 Factory 4 Life / mascarade
 
-- **Architecture today**: mascarade Python stack on VM (`192.168.0.119`) + ESP32 endpoints for actuation.
+- **Architecture today**: mascarade Python stack on a LAN VM + ESP32 endpoints for actuation.
 - **VENTUNO Q fit**: single board replaces VM + ESP32 for field-deployable micro-kiki clusters. One VENTUNO Q = one "mini-factory node". Split: MPU runs mascarade + Aeon + small LLM + VQC router; MCU runs deterministic PLC / motion / sensor loop.
 - **Business case**: sell "Factory 4 Life Edge Node" = VENTUNO Q preloaded with Kill_LIFE methodology + Aeon memory + Mistral-7B fallback + MCU safety firmware.
 

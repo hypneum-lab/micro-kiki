@@ -543,8 +543,8 @@ def test_strips_openai_api_key():
 
 
 def test_strips_ipv4():
-    out = sanitize_text("server at 192.168.0.119 is up")
-    assert "192.168.0.119" not in out
+    out = sanitize_text("server at 192.0.2.10 is up")
+    assert "192.0.2.10" not in out
     assert "<IP>" in out
 
 

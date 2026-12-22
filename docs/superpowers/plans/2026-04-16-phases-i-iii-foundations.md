@@ -348,8 +348,8 @@ import httpx
 logger = logging.getLogger(__name__)
 
 DEFAULT_ENDPOINTS = {
-    "mistral-large": os.getenv("TEACHER_MISTRAL_URL", "http://192.168.0.120:8000/v1"),
-    "qwen122": os.getenv("TEACHER_QWEN122_URL", "http://192.168.0.120:8001/v1"),
+    "mistral-large": os.getenv("TEACHER_MISTRAL_URL", "http://localhost:8000/v1"),
+    "qwen122": os.getenv("TEACHER_QWEN122_URL", "http://localhost:8001/v1"),
     "qwen35": os.getenv("TEACHER_QWEN35_URL", "http://kxkm-ai:8000/v1"),
     "devstral": os.getenv("TEACHER_DEVSTRAL_URL", "http://kxkm-ai:8001/v1"),
 }
