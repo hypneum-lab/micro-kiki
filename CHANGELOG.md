@@ -1,5 +1,26 @@
 # Changelog
 
+## [Unreleased]
+
+Pull requests merged after the v0.4.0 tag and before #48 (#19, #41-#47)
+are not listed here yet; see `git log v0.4.0..main`.
+
+### Added
+
+- Aeon note, version 2, erratum E-2026-11-24-01 (`docs/ERRATA.md`), a
+  centering query-order diagnostic with its JSON output and smoke test,
+  and dated annotations in the April drafts and session index (#48).
+
+### Changed
+
+- Aeon note and erratum: record the MK-11 catalogue relabel of
+  2026-11-24 (#49).
+- Aeon note and erratum: record the Zenodo DOI of version 2,
+  10.5281/zenodo.24501245 (#50).
+- Host details replaced by aliases or documentation values in
+  `CLAUDE.md`, one research note, two plans and one script docstring
+  (#52).
+
 ## [0.4.0] — 2026-11-08
 
 Covers `v0.3.0..main` (223 commits, 29 merged pull requests; most commits
