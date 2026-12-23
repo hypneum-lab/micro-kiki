@@ -1,5 +1,43 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Erratum E-2026-11-08-01 (`docs/ERRATA.md`): retraction of the
+  Text-JEPA 3x-compression retention claim (MK-20) (#41).
+- `docs/prereg-l2-zenodo-2026-11-08.md`, registry of the Zenodo L2
+  deposit, DOI 10.5281/zenodo.24053794 (#43).
+- Four frozen NH-81 replication pre-registration documents (KXKM and M3
+  Pro), restored from their freeze tags with an L2 annotation (#44).
+- NH-81 replications: NVML and M3 Pro host code, result notes and logs,
+  and dated erratum updates. M3 Pro was measured; the KXKM RTX 4090
+  attempts are reported as "not measured" (#19).
+- `docs/notes/2026-11-08-aeon-anti-collapse-negative-note.md`, a
+  negative research note on the Aeon anti-collapse gains (MK-11) (#45).
+- Aeon note, version 2, erratum E-2026-11-24-01 (`docs/ERRATA.md`), a
+  centering query-order diagnostic with its JSON output and smoke test,
+  and dated annotations in the April drafts and session index (#48).
+
+### Changed
+
+- April paper drafts, session index, Text-JEPA result notes and the VQC
+  reproducibility plan annotated for erratum E-2026-11-08-01 (#42).
+- Frozen pre-registration documents annotated with their Zenodo L2
+  deposit (#43).
+- April paper drafts and session index annotated with the Aeon negative
+  note; "Energy-Efficient" dropped from the BibTeX title in
+  `MODEL_CARD-v0.3.md` (#46).
+- `CITATION.cff` records the v0.4.0 version DOI,
+  10.5281/zenodo.24052400; concept DOI badge added to the README (#47).
+- Aeon note and erratum: record the MK-11 catalogue relabel of
+  2026-11-24 (#49).
+- Aeon note and erratum: record the Zenodo DOI of version 2,
+  10.5281/zenodo.24501245 (#50).
+- Host details replaced by aliases or documentation values in
+  `CLAUDE.md`, one research note, two plans and one script docstring
+  (#52).
+
 ## [0.4.0] — 2026-11-08
 
 Covers `v0.3.0..main` (223 commits, 29 merged pull requests; most commits
