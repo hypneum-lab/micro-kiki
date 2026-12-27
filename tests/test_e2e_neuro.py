@@ -203,20 +203,23 @@ class TestE2ELatencyPlaceholder:
         )
 
 
-class TestE2EEnergyRatio:
-    """Energy ratio sanity check."""
+class TestActivityProxy:
+    """Sanity check for assumption-based activity counts."""
 
-    def test_energy_ratio_formula(self) -> None:
-        """Verify energy ratio computation from story-32."""
-        from scripts.energy_bench import compute_energy
+    def test_activity_proxy_is_not_reported_as_energy(self) -> None:
+        """Verify proxy counts without interpreting them as joules."""
+        from scripts.energy_bench import estimate_activity_proxy
 
-        result = compute_energy(
+        result = estimate_activity_proxy(
             model_params=7e9,
             seq_len=2048,
             spike_rate=0.3,
             timesteps=4,
         )
-        # spike_rate * timesteps / 2 = 0.3 * 4 / 2 = 0.6
+        # This compares two assumed activity counts, not measured energy.
         expected_ratio = 0.3 * 4 / 2.0
-        assert abs(result.energy_ratio - expected_ratio) < 1e-6
-        assert result.snn_energy_saving_pct > 0
+        assert abs(result.spike_to_dense_proxy_ratio - expected_ratio) < 1e-6
+        assert result.dense_flops_assumed == 2 * 7e9 * 2048
+        assert result.snn_synops_assumed == 0.3 * 7e9 * 4 * 2048
+        assert not hasattr(result, "snn_energy_saving_pct")
+        assert not hasattr(result, "energy_ratio")

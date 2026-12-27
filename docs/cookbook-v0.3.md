@@ -115,17 +115,24 @@ print(f"Expert selections (first 3 samples):")
 for i in range(3):
     print(f"  sample {i}: experts {indices[i].tolist()}")
 
-# Energy comparison
-from scripts.energy_bench import compute_energy
-result = compute_energy(
+# Theoretical activity-count proxy (not an energy estimate)
+from scripts.energy_bench import estimate_activity_proxy
+result = estimate_activity_proxy(
     model_params=dim * out_dim * num_experts,
     spike_rate=0.3, timesteps=4,
 )
-print(f"Energy saving: {result.snn_energy_saving_pct:.1f}%")
+print(f"Spike-to-dense proxy ratio: {result.spike_to_dense_proxy_ratio:.3f}")
 ```
 
 **Key points:**
 - Router uses ANN logits for selection (preserves ordering).
-- Experts use spiking forward (energy efficient).
+- Experts use spiking forward. This code estimates assumed operation counts only, not hardware energy.
 - Top-k softmax combination weights from router logits.
-- On Akida hardware, the spiking experts map to neuromorphic cores.
+- The proxy omits memory, membrane, attention, and runtime costs. The NH-81 measured result is for a separate 26.5 M-parameter model on Apple GPU rails, not this example or an Akida device.
+
+> **Energy note (2026-12-26).** The example above computes an assumed
+> activity-count ratio, not energy. The earlier label “energy efficient”
+> for its expert path was unsupported by that calculation and is removed.
+> NH-81 measured a different, 26.5 M-parameter pair on Apple GPU rails.
+> Its documented limits do not establish energy for this configuration or
+> on neuromorphic hardware. See docs/results/2026-12-26-nh81-recalculation.md.

@@ -36,7 +36,7 @@ are hypothesised, not measured (erratum 2026-10-25, `docs/ERRATA.md`).
 
 ### Key Features
 
-- **Energy**: not measured. The "40-60% energy reduction" formerly stated here is an analytical spike-sparsity estimate, not a measurement on GPU or neuromorphic hardware (erratum 2026-10-25); J/token measurement pending (NH-81)
+- **Energy**: this v0.3 35B model has no measured joules/token result on GPU or neuromorphic hardware. NH-81 later measured a separate 26.5 M-parameter dense/spiking pair on M1 Max and M3 Pro GPU rails and found higher mean GPU energy for the spiking path. Those small-model observations do not transfer to this 35B model or dedicated neuromorphic silicon. The former 40–60% figure was an analytical activity estimate and is withdrawn (erratum E-2026-10-25-01).
 - **Neuromorphic ready**: Compatible with Akida/Loihi via ONNX export
 - **MoE-aware SNN**: Router preserves expert selection semantics during conversion
 - **Mistral-dense support**: Full-attention + SwiGLU MLP pattern conversion

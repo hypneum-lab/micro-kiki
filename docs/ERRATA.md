@@ -447,3 +447,35 @@ drafts under `docs/papers/` still describe centering and
 LayerNorm(delta) as training-time anti-collapse mechanisms and number
 LeCun's modules; not edited here. (e) No valid test of either transform
 exists; requirements are listed in section 8 of the note.
+
+**Addendum 2026-12-26 (NH-81 GPU rail reanalysis).** The October 28
+paragraph records only the M1 Max result. A preregistered M3 Pro
+replication is documented in docs/results/2026-10-30-nh81-m3pro.md.
+The paired reanalysis of both archived measurement sets is in
+docs/results/2026-12-26-nh81-recalculation.md. For the primary W1
+generation path (fused, 256 output tokens per sequential batch-1 request),
+the mean GPU-rail energy difference, spiking minus dense, is +1.091 J on
+M1 Max and +3.417 J on M3 Pro, across 12 paired windows per machine. The
+paired bootstrap interval is [−0.074, +2.087] J on M1 Max and
+[+3.333, +3.502] J on M3 Pro. The interval is descriptive for these 12
+windows and does not generalize across models or workload shapes. The M1
+estimate is sensitive to within-pair order: its three cheaper spiking
+windows all ran spiking first. The event path is also higher in mean
+GPU-rail energy by +11.273 J on M1 Max and +10.825 J on M3 Pro per 256
+output tokens. The M1 Max and M3 Pro results use the same IOReport
+instrument family, so this is not an independent instrument replication.
+They concern one 26.5 M-parameter pair at near-matched held-out loss, not
+the converted 35B model, a dedicated neuromorphic processor, whole-host
+energy or a served application. No KXKM/NVML energy measurement is present.
+
+For the measured request shape, parity would require a 9.36% reduction
+from the M1 Max fused spiking mean or a 33.02% reduction from the M3 Pro
+fused spiking mean. These are arithmetic thresholds against the measured
+dense mean. They are not measured improvements or projected savings.
+Because the per-request mean delta is positive on both machines, repeating
+the same request cannot amortize it into a crossover. The run did not vary
+output length and cannot establish a token-count break-even point. The
+v0.3 FLOP-to-spike calculation in scripts/energy_bench.py has also been
+renamed as an activity proxy. It compares unlike operation counts and
+cannot estimate joules or energy savings. No historical measurement was
+rerun.

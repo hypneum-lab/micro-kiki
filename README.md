@@ -337,9 +337,15 @@ reduction". Those were analytical operation counts
 not been measured on the target system; external 2026 measurements of spiking
 LLMs are unfavourable (SymbolicLight ≈ 3× more energy and ≈ 4× slower on GPU;
 SpikingBrain 2.0 gains only on dedicated silicon; 0.23–0.34 nats quality cost
-at equal FLOPs, arXiv:2610.15146). J/token is to be measured — hypothesis
-NH-81 ([#14](https://github.com/hypneum-lab/micro-kiki/issues/14)). No energy
-claim is made until then.
+at equal FLOPs, arXiv:2610.15146). NH-81 has since measured a separate
+26.5 M-parameter dense/spiking pair on the GPU rail of an M1 Max and an M3 Pro
+at nearly matched held-out loss. For 256-token generation windows, the fused
+spiking path used a mean 1.091 J more than dense on M1 Max (12 paired windows;
+descriptive bootstrap interval −0.074 to +2.087 J) and 3.417 J more on M3 Pro
+(12 paired windows; +3.333 to +3.502 J). The event path used 11.273 J more on
+M1 Max and 10.825 J more on M3 Pro. This does not measure the converted 35B
+model, neuromorphic silicon, or whole-service energy. See the NH-81 recalculation
+and erratum E-2026-10-25-01 for protocol and limits.
 
 ## Current work
 

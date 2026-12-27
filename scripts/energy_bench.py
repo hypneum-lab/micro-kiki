@@ -1,16 +1,17 @@
-"""Energy benchmark framework — theoretical FLOPs vs spikes ratio.
+"""Assumption-based activity-count proxy; not an energy benchmark.
 
 Story-32 implementation. Computes:
 - Dense ANN FLOPs: 2 * params * seq_len
 - SNN ops: spike_rate * params * timesteps * seq_len
-- Energy ratio: snn_ops / dense_flops
+- Spike-to-dense proxy ratio: assumed SNN synaptic events / dense FLOPs
 
 CLI usage::
 
     uv run python scripts/energy_bench.py \
         --model-params 7e9 --spike-rate 0.3 --timesteps 4
 
-Output: ``results/energy-bench.json``
+Output: ``results/energy-bench.json`` with explicitly assumed counts. The
+ratio is not an energy estimate and is not portable across hardware.
 """
 
 from __future__ import annotations
@@ -28,30 +29,33 @@ logger = logging.getLogger(__name__)
 
 
 @dataclass
-class EnergyBenchResult:
-    """Result of a theoretical energy benchmark."""
+class ActivityProxyEstimate:
+    """Assumption-based activity counts with no energy interpretation."""
 
     model_params: float
     seq_len: int
     spike_rate: float
     timesteps: int
-    dense_flops: float
-    snn_ops: float
-    energy_ratio: float
-    snn_energy_saving_pct: float
+    dense_flops_assumed: float
+    snn_synops_assumed: float
+    spike_to_dense_proxy_ratio: float
     timestamp: str
 
     def to_dict(self) -> dict:
         return asdict(self)
 
 
-def compute_energy(
+def estimate_activity_proxy(
     model_params: float,
     seq_len: int = 2048,
     spike_rate: float = 0.3,
     timesteps: int = 4,
-) -> EnergyBenchResult:
-    """Compute theoretical energy comparison between ANN and SNN.
+) -> ActivityProxyEstimate:
+    """Estimate a spike-activity proxy beside a dense FLOP proxy.
+
+    This is not an energy estimate. FLOPs and synaptic events have different
+    hardware costs, and this calculation omits memory traffic, membrane work,
+    platform, kernel, and runtime overhead.
 
     Parameters
     ----------
@@ -60,15 +64,16 @@ def compute_energy(
     seq_len : int
         Sequence length for the forward pass.
     spike_rate : float
-        Average spike rate in [0, 1]. Lower = more sparse = more
-        energy efficient. Typical SNN values: 0.1-0.4.
+        Average spike rate in (0, 1]. A lower value reduces the counted spike
+        activity proxy only. Typical SNN values: 0.1-0.4.
     timesteps : int
         Number of SNN integration timesteps T.
 
     Returns
     -------
-    EnergyBenchResult
-        Computed energy metrics.
+    ActivityProxyEstimate
+        Assumption-based operation counts and their ratio. The ratio has no
+        measured or portable energy interpretation.
     """
     if model_params <= 0:
         raise ValueError("model_params must be positive")
@@ -79,33 +84,25 @@ def compute_energy(
     if timesteps <= 0:
         raise ValueError("timesteps must be positive")
 
-    # Dense ANN: 2 MACs per parameter per token
     dense_flops = 2.0 * model_params * seq_len
+    snn_synops = spike_rate * model_params * timesteps * seq_len
+    proxy_ratio = snn_synops / dense_flops
 
-    # SNN: only active (spiking) neurons contribute ops per timestep
-    # Each spike triggers an accumulate (1 op) vs multiply-accumulate (2 ops)
-    # So SNN ops = spike_rate * params * timesteps * seq_len
-    snn_ops = spike_rate * model_params * timesteps * seq_len
-
-    energy_ratio = snn_ops / dense_flops if dense_flops > 0 else 0.0
-    saving_pct = (1.0 - energy_ratio) * 100.0
-
-    return EnergyBenchResult(
+    return ActivityProxyEstimate(
         model_params=model_params,
         seq_len=seq_len,
         spike_rate=spike_rate,
         timesteps=timesteps,
-        dense_flops=dense_flops,
-        snn_ops=snn_ops,
-        energy_ratio=energy_ratio,
-        snn_energy_saving_pct=saving_pct,
+        dense_flops_assumed=dense_flops,
+        snn_synops_assumed=snn_synops,
+        spike_to_dense_proxy_ratio=proxy_ratio,
         timestamp=datetime.now(timezone.utc).isoformat(),
     )
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
-        description="Theoretical FLOPs -> spikes energy ratio calculator"
+        description="Theoretical spike-activity proxy; not an energy estimator"
     )
     parser.add_argument(
         "--model-params",
@@ -139,7 +136,7 @@ def main(argv: list[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    result = compute_energy(
+    result = estimate_activity_proxy(
         model_params=args.model_params,
         seq_len=args.seq_len,
         spike_rate=args.spike_rate,

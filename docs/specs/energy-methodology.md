@@ -1,5 +1,13 @@
 # Energy Benchmark Methodology
 
+> **Superseded 2026-12-26.** This historical operation-count calculation is
+> not an energy estimate and its ratio cannot be interpreted as energy savings.
+> FLOPs and synaptic-event counts have different hardware costs, and the
+> calculation omits memory, neuron state, runtime, and platform effects. The
+> current code exposes this only as an activity proxy. For the NH-81 paired
+> measurements and limits, see
+> [`docs/results/2026-12-26-nh81-recalculation.md`](../results/2026-12-26-nh81-recalculation.md).
+
 ## Overview
 
 Theoretical energy comparison between dense ANN inference and
