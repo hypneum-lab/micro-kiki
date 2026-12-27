@@ -12,8 +12,12 @@
 
 > **Avis éditorial historique — 2026-12-27.** Ce manuscrit d'avril 2026 est
 > conservé comme trace historique. Ses conclusions selon lesquelles une baisse
-> du nombre d'opérations établit une économie d'énergie sont retirées. Les FLOP
-> et événements synaptiques ne sont pas des mesures d'énergie. Les mesures
+> du nombre d'opérations établit une économie d'énergie sont retirées. Selon
+> ses hypothèses de comptage, `0,30 × 4 / 2 = 0,6` ; ce ratio correspond
+> arithmétiquement à 40 % de comptages en moins, pas 60 %, si l'on traite les
+> compteurs comme comparables sous ce même modèle. Les compteurs sont différents
+> ; ce calcul n'établit aucune réduction matérielle ni économie d'énergie. Les FLOP et
+> événements synaptiques ne sont pas des mesures d'énergie. Les mesures
 > ultérieures de NH-81 portent sur une paire distincte de 26,5 M de paramètres
 > et les rails GPU Apple ; elles ne valident ni le modèle proposé de 35B, ni un
 > service complet, ni du matériel neuromorphique. Le texte et les résultats
@@ -504,7 +508,8 @@ Les resultats V3 renforcent cette idee avec plus de nuance. Le domaine `electron
 
 > **Conclusions retirées le 2026-12-27 :** les ratios de comptage d'opérations
 > et conclusions d'économie d'énergie de cette section historique sont retirés.
-> Le texte et les tableaux d'origine restent inchangés pour l'audit.
+> Le texte et les tableaux d'origine restent inchangés pour l'audit. Les réserves
+> sur les limites du modèle restent applicables.
 
 Notre estimation energetique compte des operations (MAC vs AC) mais ne prend pas en compte :
 

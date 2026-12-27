@@ -479,3 +479,18 @@ v0.3 FLOP-to-spike calculation in scripts/energy_bench.py has also been
 renamed as an activity proxy. It compares unlike operation counts and
 cannot estimate joules or energy savings. No historical measurement was
 rerun.
+
+**Addendum 2026-12-27 (operation-count arithmetic and interval interpretation).**
+The retained v3 manuscript abstracts state that a 30% spike rate at `T=4`
+produces a 60% reduction in total operations. Under the manuscript's own
+formula, `0.30 × 4 / 2 = 0.6`; this is the ratio of the assumed SNN synaptic
+event count to the dense FLOP count. Arithmetically, a 0.6 ratio is 40% below
+1.0, not a 60% reduction. These are unlike counters, so that arithmetic does
+not establish an energy reduction or a hardware result. The historical claim
+is retained in the manuscripts under dated editorial notices.
+
+For NH-81's M1 Max fused path, the descriptive paired-bootstrap interval
+`[−0.074, +2.087] J` spans zero. The observed mean difference is positive in
+these 12 windows, but the data do not establish a positive population-level
+energy penalty. The interval remains limited to this small paired sample and
+does not generalize to other models or workload shapes.

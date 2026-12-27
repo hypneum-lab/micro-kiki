@@ -10,8 +10,12 @@
 
 > **Historical editorial notice — 2026-12-27.** This April 2026 manuscript is
 > retained as a historical record. Its conclusions that operation-count
-> reductions establish energy savings are withdrawn. FLOP and synaptic-event
-> counts are not energy measurements. The later NH-81 measurements concern a
+> reductions establish energy savings are withdrawn. For its stated counting
+> assumptions, `0.30 × 4 / 2 = 0.6`; if treated as comparable operation counts
+> under that same accounting model, this is 40% fewer counts, not 60%. The
+> counters are unlike, so this arithmetic does not establish a hardware or
+> energy reduction. FLOP and synaptic-event counts are not energy
+> measurements. The later NH-81 measurements concern a
 > separate 26.5 M-parameter pair and Apple GPU rails; they do not validate the
 > proposed 35B model, a complete service, or neuromorphic hardware. The original
 > text and results below are preserved unchanged for traceability. See
@@ -478,7 +482,8 @@ V3 results reinforce this finding with more nuance. The electronics domain, enri
 
 > **Withdrawn 2026-12-27:** the operation-count ratios and energy-saving
 > conclusions in this historical section are withdrawn. The original text and
-> tables below are preserved unchanged for audit history.
+> tables below are preserved unchanged for audit history. The caveats in this
+> limitations section remain applicable.
 
 Our energy estimation counts operations (MAC vs AC) but does not account for:
 
