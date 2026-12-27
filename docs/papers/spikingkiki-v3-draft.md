@@ -8,6 +8,15 @@
 
 ---
 
+> **Historical editorial notice — 2026-12-27.** This April 2026 manuscript is
+> retained as a historical record. Its conclusions that operation-count
+> reductions establish energy savings are withdrawn. FLOP and synaptic-event
+> counts are not energy measurements. The later NH-81 measurements concern a
+> separate 26.5 M-parameter pair and Apple GPU rails; they do not validate the
+> proposed 35B model, a complete service, or neuromorphic hardware. The original
+> text and results below are preserved unchanged for traceability. See
+> [ERRATA](../ERRATA.md) and the [NH-81 recalculation](../results/2026-12-26-nh81-recalculation.md).
+
 ## Abstract
 
 We present SpikingKiki, a framework combining MoE-LoRA domain specialization with lossless ANN-to-SNN conversion for energy-efficient inference on domain-specialized language models. Starting from Qwen3.5-35B-A3B, a mixture-of-experts model with 256 experts and 3B active parameters per token, we train 35 domain-expert LoRA stacks using a 489K-example dataset spanning electronics, embedded systems, KiCad, SPICE simulation, and 31 other technical domains. Using the LAS (Lossless ANN-SNN) conversion method (arXiv:2505.09659), we convert the base model's attention and routing layers into spiking equivalents using rate-coded Leaky Integrate-and-Fire (LIF) neurons with soft reset. The conversion preserves top-K expert routing semantics by maintaining ANN-equivalent logits for expert selection while encoding expert computations as binary spike trains over T=16 timesteps. On a 7B-parameter spiking baseline (SpikingBrain-7B), we observe 72% activation sparsity and an estimated 3x energy reduction versus dense ANN inference (0.34x theoretical energy per token). Each spike operation requires only an accumulate (1 op) versus a multiply-accumulate (2 ops) for dense inference, and at 30% average spike rate with T=4 timesteps, the SNN pathway achieves a 60% reduction in total operations. Our null-space projection via OPLoRA during sequential stack training prevents catastrophic forgetting across the 35-stack curriculum, with rollback triggered when the inter-stack weight angle falls below 30 degrees or win-rate drops exceed 0.03.
@@ -306,6 +315,10 @@ Verified configurations:
 
 ### 6.4 Energy Estimation
 
+> **Withdrawn 2026-12-27:** the operation-count ratios and energy-saving
+> conclusions in this historical section are withdrawn. The original text and
+> tables below are preserved unchanged for audit history.
+
 Following the methodology in `docs/specs/energy-methodology.md`:
 
 **Dense ANN FLOPs:**
@@ -404,6 +417,10 @@ Rather than presenting the full 35x35 forgetting matrix (prohibitively expensive
 
 ### 7.3 SNN Energy Comparison
 
+> **Withdrawn 2026-12-27:** the operation-count ratios and energy-saving
+> conclusions in this historical section are withdrawn. The original text and
+> tables below are preserved unchanged for audit history.
+
 [PLACEHOLDER: Requires completion of LAS conversion on 27B and 35B-A3B models]
 
 | Variant | ANN FLOPs/token | SNN Ops/token | Energy Ratio | Accuracy Retention |
@@ -459,6 +476,10 @@ V3 results reinforce this finding with more nuance. The electronics domain, enri
 
 ### 8.3 Energy Model Limitations
 
+> **Withdrawn 2026-12-27:** the operation-count ratios and energy-saving
+> conclusions in this historical section are withdrawn. The original text and
+> tables below are preserved unchanged for audit history.
+
 Our energy estimation counts operations (MAC vs AC) but does not account for:
 
 - **Memory access patterns:** SNN inference has irregular memory access due to sparse spike-triggered reads, which may negate some of the computational savings on cache-unfriendly hardware.
@@ -489,6 +510,10 @@ The energy estimates in this paper should be interpreted as theoretical bounds. 
 ---
 
 ## 9. Conclusion
+
+> **Energy conclusion withdrawn 2026-12-27:** the energy-saving claim below is
+> not supported by measured energy. The original conclusion is preserved
+> unchanged as part of this historical manuscript.
 
 SpikingKiki demonstrates the feasibility of combining MoE-LoRA domain specialization with lossless ANN-to-SNN conversion for energy-efficient inference on domain-specialized language models. Our framework addresses three key challenges:
 
@@ -542,6 +567,10 @@ class LIFNeuron:
 ```
 
 ## Appendix B: Energy Benchmark CLI
+
+> **Historical status — 2026-12-27:** the CLI output describes assumed activity
+> counts and a proxy ratio, not measured energy. The historical appendix text
+> below is preserved unchanged.
 
 ```bash
 uv run python scripts/energy_bench.py \

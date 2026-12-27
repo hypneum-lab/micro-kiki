@@ -10,6 +10,16 @@
 
 ---
 
+> **Avis éditorial historique — 2026-12-27.** Ce manuscrit d'avril 2026 est
+> conservé comme trace historique. Ses conclusions selon lesquelles une baisse
+> du nombre d'opérations établit une économie d'énergie sont retirées. Les FLOP
+> et événements synaptiques ne sont pas des mesures d'énergie. Les mesures
+> ultérieures de NH-81 portent sur une paire distincte de 26,5 M de paramètres
+> et les rails GPU Apple ; elles ne valident ni le modèle proposé de 35B, ni un
+> service complet, ni du matériel neuromorphique. Le texte et les résultats
+> ci-dessous sont conservés sans modification pour assurer la traçabilité. Voir
+> l'[erratum](../ERRATA.md) et le [recalcul NH-81](../results/2026-12-26-nh81-recalculation.md).
+
 ## Resume
 
 Nous presentons SpikingKiki, un cadre qui combine specialisation de domaine par MoE-LoRA et conversion ANN-vers-SNN sans perte pour une inference plus sobre en energie sur des modeles de langage specialises. En partant de Qwen3.5-35B-A3B, un modele mixture-of-experts avec 256 experts et 3B de parametres actifs par token, nous entrainons 35 adaptateurs LoRA experts de domaine a partir d'un corpus de 489K exemples couvrant l'electronique, les systemes embarques, KiCad, la simulation SPICE et 31 autres domaines techniques. En utilisant la methode LAS (Lossless ANN-SNN) [1], nous convertissons les couches d'attention et de routage du modele de base en equivalents spike a l'aide de neurones Leaky Integrate-and-Fire (LIF) a codage par taux, avec remise a zero douce. La conversion preserve la semantique du routage top-K en conservant des logits equivalents ANN pour la selection des experts, tout en encodant les calculs experts sous forme de trains de spikes binaires sur `T=16` pas de temps. Sur une base spike de 7B de parametres (SpikingBrain-7B), nous observons 72 % de sparsity d'activation et une reduction d'energie estimee a 3x par rapport a une inference ANN dense (`0.34x` d'energie theorique par token). Chaque spike ne requiert qu'une accumulation (1 operation) contre un multiply-accumulate (2 operations) pour l'inference dense, et avec un taux moyen de spikes de 30 % a `T=4`, la voie SNN atteint une reduction de 60 % des operations totales. Notre projection dans l'espace nul via OPLoRA durant l'entrainement sequentiel des adaptateurs previent l'oubli catastrophique sur un curriculum a 35 domaines, avec rollback declenche lorsque l'angle inter-stacks tombe sous 30 degres ou que la baisse de win-rate depasse 0.03. L'evaluation V3 montre 8 victoires de V3, 5 de V2 et 22 egalites ; la projection dans l'espace nul preserve 22 des 32 domaines partages a perte de validation identique. Les meilleurs domaines incluent `stm32 (0.68)`, `cpp (0.95)` et `reasoning (1.07)` ; le domaine `electronics` obtient le gain le plus marque, de `2.14` a `1.59 (-0.55)`.
@@ -313,6 +323,10 @@ Configurations verifiees :
 
 ### 6.4 Estimation energetique
 
+> **Conclusions retirées le 2026-12-27 :** les ratios de comptage d'opérations
+> et conclusions d'économie d'énergie de cette section historique sont retirés.
+> Le texte et les tableaux d'origine restent inchangés pour l'audit.
+
 Suivant la methodologie de `docs/specs/energy-methodology.md` :
 
 **FLOPs ANN denses :**
@@ -425,6 +439,10 @@ Plutot que de presenter la matrice d'oubli `35x35` complete, trop couteuse a eva
 
 ### 7.3 Comparaison energetique SNN
 
+> **Conclusions retirées le 2026-12-27 :** les ratios de comptage d'opérations
+> et conclusions d'économie d'énergie de cette section historique sont retirés.
+> Le texte et les tableaux d'origine restent inchangés pour l'audit.
+
 La conversion LAS a grande echelle sur les modeles 27B et 35B-A3B est en cours (estimation `30-40 h` par modele sur Mac Studio M3 Ultra). Nous rapportons ici les micro-benchmarks verifies ainsi que des projections pour les modeles complets.
 
 | Variante | FLOPs ANN/token | Ops SNN/token | Ratio energetique | Retention de precision |
@@ -484,6 +502,10 @@ Les resultats V3 renforcent cette idee avec plus de nuance. Le domaine `electron
 
 ### 8.3 Limites du modele energetique
 
+> **Conclusions retirées le 2026-12-27 :** les ratios de comptage d'opérations
+> et conclusions d'économie d'énergie de cette section historique sont retirés.
+> Le texte et les tableaux d'origine restent inchangés pour l'audit.
+
 Notre estimation energetique compte des operations (MAC vs AC) mais ne prend pas en compte :
 
 - **Les motifs d'acces memoire :** l'inference SNN produit des acces memoire irreguliers dus aux lectures declenchees par les spikes, ce qui peut annuler une partie du gain sur des materiels peu favorables au cache.
@@ -517,6 +539,10 @@ Les chiffres energetiques de cet article doivent donc etre interpretes comme des
 ---
 
 ## 9. Conclusion
+
+> **Conclusion énergétique retirée le 2026-12-27 :** l'économie d'énergie
+> annoncée ci-dessous n'est pas étayée par une mesure d'énergie. La conclusion
+> originale reste inchangée dans ce manuscrit historique.
 
 SpikingKiki demontre la faisabilite d'une combinaison entre specialisation de domaine MoE-LoRA et conversion ANN-vers-SNN sans perte pour une inference energiquement efficace sur des modeles de langage specialises par domaine. Notre cadre repond a trois defis majeurs :
 
@@ -602,6 +628,10 @@ class LIFNeuron:
 ```
 
 ## Appendix B: Energy Benchmark CLI
+
+> **Statut historique — 2026-12-27 :** la sortie CLI décrit des comptages
+> d'activité supposés et un ratio proxy, pas une mesure d'énergie. Le texte
+> historique de l'appendice reste inchangé.
 
 ```bash
 uv run python scripts/energy_bench.py \
