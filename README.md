@@ -409,3 +409,7 @@ co-author of a publication or as a co-author of a commit.
 ## License
 
 Apache-2.0 (code) + CC-BY-4.0 (docs). See [`LICENSE`](./LICENSE).
+
+## Agent handoff
+
+See [the project-specific handoff note](docs/agent-handoff-2026-12-27.md) for the next agent.
