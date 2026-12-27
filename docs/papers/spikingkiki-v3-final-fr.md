@@ -629,7 +629,7 @@ class LIFNeuron:
 
 ## Appendix B: Energy Benchmark CLI
 
-> **Statut historique — 2026-12-27 :** la sortie CLI décrit des comptages
+> **Interprétation énergétique retirée le 2026-12-27.** La CLI décrit des comptages
 > d'activité supposés et un ratio proxy, pas une mesure d'énergie. Le texte
 > historique de l'appendice reste inchangé.
 

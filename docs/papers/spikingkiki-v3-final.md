@@ -659,7 +659,7 @@ class LIFNeuron:
 
 ## Appendix B: Energy Benchmark CLI
 
-> **Historical status — 2026-12-27:** the CLI output describes assumed activity
+> **Energy interpretation withdrawn 2026-12-27.** The CLI describes assumed activity
 > counts and a proxy ratio, not measured energy. The historical appendix text
 > below is preserved unchanged.
 
