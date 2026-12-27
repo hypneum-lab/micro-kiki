@@ -2,10 +2,10 @@
 
 **État.** Réanalyse descriptive du 26 décembre 2026, sans nouvelle mesure.
 Les fichiers mesurés et l’analyse d’origine sont conservés. Le script
-[nh81_break_even.py](../../../hypneum/verification/priorites-20261226/micro/nh81_break_even.py)
+[nh81_break_even.py](../../verification/nh81_break_even.py)
 recalcule les différences à partir des deux journaux dans results/nh81/ et
 results/nh81-m3pro/. Le contrôle des intervalles indépendant est
-[verification/energie/intervals.py](../../../hypneum/verification/energie/intervals.py).
+[verification/energie/intervals.py](../../verification/energie/intervals.py).
 
 ## Population et mesure
 
