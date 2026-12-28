@@ -13,3 +13,27 @@ Pour le forgetting gate, lire `docs/training/forgetting-gate.md` et `docs/traini
 ## Reprise documentaire
 
 La stratégie de recherche agentique et OPLoRA figure dans `.omc/brainstorm-oplora.md`. Les artefacts de forgetting antérieurs sont dans `results/`. Les notes de recherche sont des instantanés datés. Avant d’ajouter une expérience, vérifier la branche d’architecture active et les invariants de `AGENTS.md`.
+
+## Where the joules come from · 2026-12-28
+
+[NH-81](results/2026-12-26-nh81-recalculation.md) subtracts the idle GPU
+reading taken at the start of each pair. The plot shows the difference
+per 256-token generation (fused spiking minus dense). The same model
+pair ran on both machines. The M1 Max interval crosses zero.
+
+The counter covers the GPU rail. CPU work, loading the weights and
+the rest of the machine are outside that measurement. For the 35B
+conversion, see which numbers are operation counts in the
+[errata](ERRATA.md).
+
+## Reading guide · 2026-12-28
+
+```mermaid
+flowchart TD
+    A["Identify the workload"] --> B["Operation counts"]
+    A --> C["Metered windows"]
+    B --> D["Report activity by model"]
+    C --> E["Pair idle and active measurements"]
+```
+
+[Back to the README](../README.md) · [Logo (SVG)](assets/hypneum-logo.svg)

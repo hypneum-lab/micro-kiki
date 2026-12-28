@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-labelledby="name">
+  <title id="name">Micro-kiki · Hypneum Lab</title>
+  <rect width="128" height="128" rx="30" fill="#22254c"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 18V30M80 18V30M48 98V110M80 98V110M18 48H30M18 80H30M98 48H110M98 80H110" stroke="#f7fbff" stroke-width="9"/>
+    <rect x="30" y="30" width="68" height="68" rx="14" stroke="#f7fbff" stroke-width="9"/>
+    <path fill="#b4acff" d="M57 42H80L65 61H85L51 89 59 69H43Z"/>
+  </g>
+</svg>

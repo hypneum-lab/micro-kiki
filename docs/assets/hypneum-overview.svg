@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="386" viewBox="0 0 1040 386" role="img" aria-labelledby="title description">
+<title id="title">NH-81   /   GPU RAIL · Fused spiking minus dense</title><desc id="description">Fused spiking minus dense. J per 256-token generation · 26.5M model · 12 paired windows per device. M1 Max +1.091 [-0.074, +2.087]. M3 Pro +3.417 [+3.333, +3.502]. 95% descriptive bootstrap intervals. The M1 Max interval includes zero.</desc>
+<rect x="1" y="1" width="1038" height="384" rx="22" fill="#fbfcfe" stroke="#cdd7de" stroke-width="2"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<g transform="translate(32 16) scale(.66)"><rect width="128" height="128" rx="30" fill="#22254c"/><g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 18V30M80 18V30M48 98V110M80 98V110M18 48H30M18 80H30M98 48H110M98 80H110" stroke="#f7fbff" stroke-width="9"/>
+    <rect x="30" y="30" width="68" height="68" rx="14" stroke="#f7fbff" stroke-width="9"/>
+    <path fill="#b4acff" d="M57 42H80L65 61H85L51 89 59 69H43Z"/>
+  </g></g>
+<text x="138" y="43" fill="#00675b" font-size="22" font-weight="700">NH-81   /   GPU RAIL</text>
+<text x="136" y="92" fill="#112a40" font-size="40" font-weight="700">Fused spiking minus dense</text>
+<text x="32" y="131" fill="#112a40" font-size="25" font-weight="400">J per 256-token generation · 26.5M model · 12 paired windows per device</text>
+<text x="32" y="352" fill="#112a40" font-size="24" font-weight="400">95% descriptive bootstrap intervals. The M1 Max interval includes zero.</text>
+<path d="M270 153 V273" stroke="#586a83" stroke-width="2"/>
+<text x="264" y="301" fill="#112a40" font-size="21" font-weight="400">0</text>
+<path d="M367 153 V273" stroke="#cdd7de" stroke-width="2"/>
+<text x="361" y="301" fill="#112a40" font-size="21" font-weight="400">1</text>
+<path d="M464 153 V273" stroke="#cdd7de" stroke-width="2"/>
+<text x="458" y="301" fill="#112a40" font-size="21" font-weight="400">2</text>
+<path d="M561 153 V273" stroke="#cdd7de" stroke-width="2"/>
+<text x="555" y="301" fill="#112a40" font-size="21" font-weight="400">3</text>
+<path d="M658 153 V273" stroke="#cdd7de" stroke-width="2"/>
+<text x="652" y="301" fill="#112a40" font-size="21" font-weight="400">4</text>
+<text x="32" y="191" fill="#112a40" font-size="25" font-weight="700">M1 Max</text>
+<path d="M262.822 183 H472.439 M262.822 172 v22 M472.439 172 v22" stroke="#00675b" stroke-width="4"/>
+<circle cx="375.827" cy="183" r="8" fill="#00675b"/>
+<text x="702" y="191" fill="#00675b" font-size="24" font-weight="700">+1.091  [−0.074, +2.087]</text>
+<text x="32" y="255" fill="#112a40" font-size="25" font-weight="700">M3 Pro</text>
+<path d="M593.301 247 H609.694 M593.301 236 v22 M609.694 236 v22" stroke="#6b3684" stroke-width="4"/>
+<circle cx="601.449" cy="247" r="8" fill="#6b3684"/>
+<text x="702" y="255" fill="#6b3684" font-size="24" font-weight="700">+3.417  [+3.333, +3.502]</text>
+</g>
+</svg>
