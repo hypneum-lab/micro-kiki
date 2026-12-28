@@ -8,6 +8,10 @@ Deployable artefact of the *dreamOfkiki* research program, part of
 [Hypneum Lab](https://github.com/hypneum-lab). Author: Clément Saillant
 (L'Electron Rare).
 
+![Fused spiking minus dense. J per 256-token generation · 26.5M model · 12 paired windows per device. M1 Max +1.091 [-0.074, +2.087]. M3 Pro +3.417 [+3.333, +3.502]. 95% descriptive bootstrap intervals. The M1 Max interval includes zero.](docs/assets/hypneum-overview.svg)
+
+[Source table](docs/results/2026-12-26-nh81-recalculation.md) · [What did the GPU counter cover?](docs/agent-handoff-2026-12-27.md)
+
 **Status: 35/35 V4 adapters trained and verified healthy.** Router V4 live (top-1 46.4 %, top-3 69.6 % on the committed evaluation — MiniLM-L6 384d, 34 domains, N = 5 377, `results/router-v4-eval.json`; the 70.7 %/89.5 % previously shown here is withdrawn, see [`docs/ERRATA.md`](docs/ERRATA.md)). Full 7-stage cognitive pipeline deployed (`full_pipeline_server.py`). Stress test: 10/10 queries pass, 8/8 after restart, all domains routed correctly. Post-pivot adapters (35/35) pass the adapter-health validator; pre-pivot MoE-LoRA adapters (stacks-v3-r16) were archived as dead weights after an `lora_B = 0` audit — see `docs/research/2026-04-19-prepivot-moe-lora-audit.md`.
 
 Sequential per-domain training via MLX on Mac Studio M3 Ultra 512 GB. Q4_K_M inference on Mac Studio (MLX) or kxkm-ai (RTX 4090 24 GB). Router is a sigmoid multi-label head over the niche domains (MiniLM-L6 384d; 34 classes in the committed evaluation — the 31-class merged variant was never committed with an evaluation, see `docs/ERRATA.md`). Metal OOM on M3 Ultra is prevented by raising the MLX cache limit: `mx.set_memory_limit(460 * 1024**3)` + `mx.set_cache_limit(32 * 1024**3)` before training (see `CLAUDE.md` hard invariants). Default `set_cache_limit` is too small and triggers GPU Hang on long runs.
@@ -346,8 +350,10 @@ M1 Max across 12 paired windows; its descriptive bootstrap interval spans zero
 The corresponding M3 Pro sample mean difference was +3.417 J across 12 paired
 windows (descriptive bootstrap interval +3.333 to +3.502 J). The event path used 11.273 J more on
 M1 Max and 10.825 J more on M3 Pro. This does not measure the converted 35B
-model, neuromorphic silicon, or whole-service energy. See the NH-81 recalculation
-and erratum E-2026-10-25-01 for protocol and limits.
+model, neuromorphic silicon, or whole-service energy. Operation counts and FLOP-to-spike
+ratios describe activity. The [NH-81 recalculation](docs/results/2026-12-26-nh81-recalculation.md)
+defines the energy measurement boundary and the [erratum](docs/ERRATA.md)
+identifies the claims that need qualification.
 
 ## Current work
 
